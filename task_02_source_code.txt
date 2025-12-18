@@ -1,0 +1,56 @@
+from reportlab.platypus import SimpleDocTemplate, Paragraph
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.pagesizes import A4
+
+# PDF file name
+file_name = "Content_Marketing_Strategy_Task2.pdf"
+
+# Create PDF
+pdf = SimpleDocTemplate(file_name, pagesize=A4)
+
+styles = getSampleStyleSheet()
+content = []
+
+content.append(Paragraph("CODTECH Internship – Task 2", styles["Title"]))
+content.append(Paragraph("Content Marketing Strategy", styles["Heading2"]))
+
+content.append(Paragraph(
+    "Brand: CODTECH<br/>"
+    "Goal: Promote learning and internships using content.",
+    styles["Normal"]
+))
+
+content.append(Paragraph(
+    "Target Audience:<br/>"
+    "- Students<br/>"
+    "- Beginners<br/>"
+    "- Job seekers",
+    styles["Normal"]
+))
+
+content.append(Paragraph(
+    "Blog Topics:<br/>"
+    "- What is Content Marketing?<br/>"
+    "- Benefits of Internships<br/>"
+    "- Skills for IT Freshers",
+    styles["Normal"]
+))
+
+content.append(Paragraph(
+    "Promotion Channels:<br/>"
+    "- Instagram<br/>"
+    "- LinkedIn<br/>"
+    "- Website",
+    styles["Normal"]
+))
+
+content.append(Paragraph(
+    "Conclusion:<br/>"
+    "This strategy helps reach students and increase brand awareness.",
+    styles["Normal"]
+))
+
+# Build PDF
+pdf.build(content)
+
+print("PDF Created Successfully")

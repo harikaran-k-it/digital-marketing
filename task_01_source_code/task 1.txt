@@ -1,0 +1,32 @@
+from openpyxl import Workbook
+
+# Create workbook and sheet
+wb = Workbook()
+ws = wb.active
+ws.title = "SocialMediaPosts"
+
+# Table headers
+ws.append(["Day", "Platform", "Post Type", "Caption", "Hashtags"])
+
+# Sample data (10 rows)
+posts = [
+    [1, "Instagram", "Brand Introduction", "Welcome to ABC Digital Academy.", "#ABCAcademy #DigitalSkills"],
+    [2, "Instagram", "Educational", "Digital marketing helps businesses grow online.", "#DigitalMarketing #OnlineBusiness"],
+    [3, "Instagram", "Quote", "Learning is the key to success.", "#Motivation #Learning"],
+    [4, "Instagram", "Service", "We provide courses in SEO and social media marketing.", "#OnlineCourses #Skills"],
+    [5, "Instagram", "Tip", "Consistency is important for learning new skills.", "#LearningTips #Success"],
+    [6, "Instagram", "Testimonial", "Our students achieve their goals with our guidance.", "#StudentSuccess #Reviews"],
+    [7, "Instagram", "Fun", "Which skill do you want to learn next.", "#LearningFun #Poll"],
+    [8, "Instagram", "Educational", "SEO helps websites rank higher in search results.", "#SEO #DigitalGrowth"],
+    [9, "Instagram", "Quote", "Small steps every day lead to big results.", "#SuccessQuote #Motivation"],
+    [10, "Instagram", "Service", "Join our beginner friendly courses today.", "#OnlineEducation #LearnSkills"]
+]
+
+# Insert data into sheet
+for post in posts:
+    ws.append(post)
+
+# Save Excel file
+wb.save("Social_Media_Posts_Example.xlsx")
+
+print("Excel file created successfully")
